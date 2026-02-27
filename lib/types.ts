@@ -1,28 +1,38 @@
-export interface Product {
+export type Category =
+  | "highProtein"
+  | "meal"
+  | "snack"
+  | "dessert"
+
+export type Product = {
   id: string
   name: string
+  category: Category | string
   price: number
+
   calories: number
   protein: number
   fat: number
   carbs: number
-  vitaminC: number | null
-  taste: number
+
+  taste?: number
+  image?: string
 }
 
-export interface OptimizationConditions {
-  budget: number
+export type OptimizationConditions = {
   minProtein: number
   maxCalories: number
-  prioritizeTaste: boolean
+  budget: number
 }
 
 export type OptimizationResult = {
-  products?: Product[]
-  selectedProducts?: Product[]
+  products: Product[]
+
   totalPrice: number
   totalCalories: number
   totalProtein: number
-  totalFat?: number
-  totalCarbs?: number
+  totalFat: number
+  totalCarbs: number
+
+  score: number
 }
